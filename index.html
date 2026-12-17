@@ -4,650 +4,488 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111114">
-<title>브링키 플레이스 영업 키트 | 상권·경쟁력 분석</title>
-<meta name="description" content="지역·업종으로 영업 후보를 찾고, 네이버 플레이스 경쟁력을 점수화해 제안 포인트와 영업 멘트까지 만드는 도구입니다.">
+<title>브링키 플레이스 영업 키트 | 실데이터 상권·경쟁력 분석</title>
+<meta name="description" content="네이버 지도에서 실제로 수집한 업체 데이터로 플레이스 경쟁력을 비교하고, 영업 기회와 제안 포인트를 찾는 도구입니다.">
 <style>
-:root{
-  --black:#111114;--charcoal:#1c1d22;--gold:#f5c242;--gold-dark:#c9971c;
-  --bg:#f6f4ef;--card:#fff;--text:#1b1b1e;--muted:#6f6f76;--line:#e7e2d6;
-  --red:#d64545;--orange:#e8890c;--green:#2e9e62;--blue:#3b6fd4;
-  --radius:18px;--shadow:0 10px 30px rgba(17,17,20,.08);
-}
+:root{--black:#111114;--charcoal:#1c1d22;--gold:#f5c242;--gold-dark:#c9971c;--bg:#f6f4ef;--card:#fff;--text:#1b1b1e;--muted:#6f6f76;--line:#e7e2d6;--red:#d64545;--orange:#e8890c;--green:#2e9e62;--blue:#3b6fd4;--radius:18px;--shadow:0 10px 30px rgba(17,17,20,.08)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--text);line-height:1.55;word-break:keep-all;
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
-.wrap{max-width:920px;margin:0 auto;padding:0 16px 64px}
-header{background:var(--black);color:#fff;padding:30px 0 38px;margin-bottom:-20px}
-.head{max-width:920px;margin:0 auto;padding:0 16px}
-.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,194,66,.55);color:var(--gold);
-  padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.55;word-break:keep-all;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 72px}
+header{background:var(--black);color:#fff;padding:30px 0 42px;margin-bottom:-22px}
+.head{max-width:960px;margin:0 auto;padding:0 16px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,194,66,.55);color:var(--gold);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
 .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.18;margin:16px 0 10px;letter-spacing:-.02em}
+h1{font-size:clamp(27px,6vw,42px);line-height:1.18;margin:16px 0 10px;letter-spacing:-.02em}
 h1 .gold{color:var(--gold)}
-.lead{color:#d8d8dc;margin:0;font-size:16px;max-width:640px}
-.lead strong{color:#fff}
+.lead{color:#d8d8dc;margin:0;font-size:16px;max-width:680px}.lead strong{color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:18px}
 .card h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
 .card .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.step{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:14px}
-.step b{display:block;font-size:14px;margin-bottom:4px}
-.step span{font-size:13px;color:var(--muted)}
-.step .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--black);color:var(--gold);
-  align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-bottom:8px}
-.note{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6b5a1e;margin-top:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-label{display:block;font-size:13px;font-weight:700;margin:0 0 6px;color:#3a3a40}
-label .hint{font-weight:400;color:var(--muted)}
-input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d9d4c7;border-radius:12px;font-size:15px;
-  font-family:inherit;background:#fff;color:var(--text)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
-textarea{resize:vertical;min-height:64px}
-.field{margin-bottom:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;cursor:pointer;
-  padding:13px 18px;border-radius:13px;font-size:15px;font-weight:800;font-family:inherit;text-decoration:none;transition:transform .05s}
-.btn:active{transform:scale(.98)}
-.btn-gold{background:var(--gold);color:#111114}
-.btn-black{background:var(--black);color:#fff}
-.btn-ghost{background:#fff;color:var(--text);border:1px solid #d9d4c7}
-.btn-sm{padding:9px 13px;font-size:13.5px;border-radius:10px}
-.btn-block{width:100%}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap}
-.btn-row .btn{flex:1;min-width:140px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{background:var(--black);color:#fff;border-radius:14px;padding:16px 12px;text-align:center}
-.stat .v{font-size:26px;font-weight:900;color:var(--gold);line-height:1.1}
-.stat .k{font-size:12.5px;color:#c9c9cf;margin-top:4px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{border:1px solid #d9d4c7;background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
-.chip.on{background:var(--black);color:var(--gold);border-color:var(--black)}
-.biz{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;background:#fff}
-.biz-top{display:flex;gap:14px;align-items:flex-start}
-.score-ring{flex:0 0 74px;text-align:center}
-.score-ring .num{font-size:30px;font-weight:900;line-height:1}
-.score-ring .grade{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#f1ede1}
-.biz-main{flex:1;min-width:0}
-.biz-main h3{margin:0;font-size:18px}
-.biz-meta{color:var(--muted);font-size:13.5px;margin-top:2px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-.tag{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#faf3dd;color:#7a5d10}
-.tag.opp{background:var(--black);color:var(--gold)}
-.tag.status{background:#eef3fd;color:var(--blue)}
-.bar{height:9px;background:#f0ece1;border-radius:99px;overflow:hidden;margin-top:12px}
-.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold-dark),var(--gold))}
-.weak{margin:12px 0 0;padding:0;list-style:none;font-size:14px}
-.weak li{padding:5px 0 5px 20px;position:relative;color:#44444a}
-.weak li::before{content:"!";position:absolute;left:0;top:5px;width:15px;height:15px;border-radius:50%;
-  background:var(--red);color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.proposal{background:#faf8f2;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-top:13px;font-size:14.5px}
-.proposal b{color:#7a5d10}
-.biz-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.biz-actions select{width:auto;padding:9px 10px;font-size:13.5px;font-weight:700}
-.empty{text-align:center;padding:38px 18px;color:var(--muted)}
-.empty .big{font-size:17px;font-weight:800;color:var(--text);margin-bottom:6px}
-details.breakdown{margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
-details.breakdown summary{cursor:pointer;font-weight:800;font-size:14px}
-.bd-row{display:grid;grid-template-columns:96px 1fr 52px;gap:10px;align-items:center;font-size:13px;margin-top:8px}
-.bd-row .bar{margin:0;height:7px}
-.bd-row .pts{text-align:right;color:var(--muted);font-weight:700}
-.script-box{background:var(--charcoal);color:#f2f2f4;border-radius:14px;padding:16px;font-size:14.5px;white-space:pre-wrap;margin-top:12px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--black);color:#fff;
-  padding:13px 20px;border-radius:999px;font-size:14.5px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.28);
-  transition:transform .25s;z-index:50;max-width:92vw;text-align:center}
-.toast.show{transform:translateX(-50%) translateY(0)}
-footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;line-height:1.7}
-.checkline{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;padding:11px 13px;border:1px solid #d9d4c7;border-radius:12px;cursor:pointer;background:#fff}
-.checkline input{width:19px;height:19px;accent-color:var(--gold-dark);flex:0 0 auto}
-@media(max-width:640px){
-  .grid,.grid3{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .card{padding:18px 16px}
-  .biz-top{gap:10px}
-  .score-ring{flex-basis:62px}
-  .score-ring .num{font-size:25px}
-}
+.source{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;background:#fbf7ea;border:1px solid #ead9a8;color:#6b5510;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.notice{background:#fff8e6;border:1px solid #f0dc9f;border-radius:14px;padding:14px 16px;font-size:14px;color:#5c4a08;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.stat{background:var(--charcoal);color:#fff;border-radius:16px;padding:16px 14px;text-align:center}
+.stat .num{font-size:24px;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+.stat .lab{font-size:12.5px;color:#c9c9cf;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+label{display:block;font-size:13.5px;font-weight:700;margin:0 0 6px}label .hint{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:15.5px;font-family:inherit;background:#fff;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold-dark);box-shadow:0 0 0 3px rgba(245,194,66,.25)}
+textarea{resize:vertical;min-height:74px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;border-radius:12px;padding:13px 20px;font-size:15.5px;font-weight:800;font-family:inherit}
+.btn:active{transform:scale(.98)}.btn-gold{background:var(--gold);color:#1b1602}.btn-dark{background:var(--black);color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--text)}.btn-sm{padding:9px 14px;font-size:14px;border-radius:10px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.toolbar .grow{flex:1;min-width:180px}.toolbar .sel{width:190px}
+.biz-list{display:grid;gap:10px;margin-top:16px}
+.biz{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;font-family:inherit}
+.biz:hover{border-color:#d9c98f}.biz.selected{border-color:var(--gold-dark);background:#fffaf0;box-shadow:0 6px 18px rgba(201,151,28,.15)}
+.rank{width:40px;height:40px;border-radius:12px;background:var(--black);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.biz .name{font-size:16.5px;font-weight:800;letter-spacing:-.01em}.biz .meta{font-size:13.5px;color:var(--muted);margin-top:1px}.biz .meta b{color:var(--text)}
+.opp{text-align:center;min-width:64px}.opp .score{font-size:21px;font-weight:800}.opp .lab{font-size:11.5px;color:var(--muted)}
+.opp.high .score{color:var(--red)}.opp.mid .score{color:var(--orange)}.opp.low .score{color:var(--green)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;background:#eef2fb;color:var(--blue)}
+.detail-head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+.detail-head h3{font-size:24px;margin:0;letter-spacing:-.02em}.detail-head .addr{color:var(--muted);font-size:14px;margin-top:2px}
+.score-box{background:var(--black);color:#fff;border-radius:16px;padding:14px 20px;text-align:center;min-width:130px}
+.score-box .num{font-size:32px;font-weight:800;color:var(--gold);line-height:1.1}.score-box .lab{font-size:12.5px;color:#c9c9cf}
+.chart{margin-top:18px;display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;align-items:center;font-size:14px}
+.bar-row .blab{font-weight:700}.bar-track{background:#f0ece1;border-radius:999px;height:18px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:#cfc7ae;min-width:3px;transition:width .4s}
+.bar-fill.me{background:linear-gradient(90deg,var(--gold-dark),var(--gold))}.bar-fill.avg{background:#9aa3b2}.bar-fill.top{background:var(--charcoal)}
+.bar-row .bval{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.kv .cell{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.kv .v{font-size:20px;font-weight:800}.kv .k{font-size:12.5px;color:var(--muted);margin-top:2px}
+h4.sec{font-size:16px;margin:24px 0 10px}ul.tight{margin:0;padding-left:20px}ul.tight li{margin:6px 0}
+.offer{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.offer .t{font-weight:800;font-size:15.5px}.offer .t .pri{color:var(--gold-dark);font-size:13px;margin-left:6px}
+.offer p{margin:4px 0 0;color:#44454b;font-size:14.5px}
+.script{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:10px}
+.script .st{font-weight:800;margin-bottom:6px}.script p{margin:0;white-space:pre-wrap;font-size:14.5px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pipe button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.pipe button.on{background:var(--black);color:var(--gold);border-color:var(--black)}
+.empty{text-align:center;color:var(--muted);padding:34px 16px;font-size:15px}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:26px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--black);color:#fff;padding:12px 20px;border-radius:999px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:92px 1fr 78px;font-size:13px}.toolbar .sel{width:100%}.card{padding:18px 16px}.biz{grid-template-columns:38px 1fr auto;padding:12px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="head">
-    <span class="badge"><span class="dot"></span>브링키 플레이스 영업 키트</span>
-    <h1>어느 가게에,<br><span class="gold">무엇을 제안할지</span> 정해드려요.</h1>
-    <p class="lead">지역·업종으로 영업 후보를 찾고, 플레이스 상태를 점수화해 <strong>약점과 제안 상품, 영업 멘트</strong>까지 한 번에 정리합니다.</p>
-  </div>
-</header>
-
-<div class="wrap" id="app">
-
-  <section class="card">
-    <h2>이렇게 쓰세요</h2>
-    <p class="sub">네이버 플레이스 정보는 자동 수집이 안 돼요. 검색으로 직접 확인한 숫자를 넣으면 분석해 드립니다.</p>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><b>후보 찾기</b><span>지역·업종을 넣고 네이버 지도에서 업체를 둘러보세요.</span></div>
-      <div class="step"><span class="n">2</span><b>상태 입력</b><span>리뷰·사진·소식 등 확인한 것만 골라 입력하세요.</span></div>
-      <div class="step"><span class="n">3</span><b>제안 준비</b><span>점수·약점·추천 상품과 영업 멘트를 받아 방문하세요.</span></div>
-    </div>
-    <div class="note">확인하지 못한 항목은 비워 두거나 가장 낮은 값으로 두세요. 점수는 입력한 정보 기준의 영업 판단용 참고 지표예요.</div>
-  </section>
-
-  <section class="card">
-    <h2>1. 영업 후보 찾기</h2>
-    <p class="sub">지역과 업종을 넣으면 네이버 지도·검색으로 바로 이동합니다.</p>
-    <div class="grid">
-      <div class="field"><label for="qRegion">지역</label><input id="qRegion" placeholder="예: 강릉 교동" autocomplete="off"></div>
-      <div class="field"><label for="qIndustry">업종</label><input id="qIndustry" placeholder="예: 카페, 미용실, 고깃집" autocomplete="off"></div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-gold" id="btnMap" type="button">네이버 지도에서 찾기</button>
-      <button class="btn btn-ghost" id="btnSearch" type="button">네이버 검색으로 찾기</button>
-    </div>
-  </section>
-
-  <section class="card" id="formCard">
-    <h2 id="formTitle">2. 업체 상태 입력</h2>
-    <p class="sub">플레이스를 열어 보고 확인한 것만 입력하세요. 나머지는 비워 둬도 됩니다.</p>
-    <form id="bizForm" novalidate>
-      <div class="grid">
-        <div class="field"><label for="fName">업체명 *</label><input id="fName" placeholder="예: ○○카페" autocomplete="off"></div>
-        <div class="field"><label for="fIndustry">업종</label>
-          <select id="fIndustry">
-            <option>카페·베이커리</option><option>음식점</option><option>미용실·뷰티</option>
-            <option>숙소·펜션</option><option>헬스·운동</option><option>병원·의원</option>
-            <option>학원·교육</option><option>소매·쇼핑</option><option>기타</option>
-          </select></div>
-        <div class="field"><label for="fRegion">지역·동네</label><input id="fRegion" placeholder="예: 강릉 교동" autocomplete="off"></div>
-        <div class="field"><label for="fPhone">연락처 <span class="hint">(선택)</span></label><input id="fPhone" placeholder="예: 033-000-0000" autocomplete="off"></div>
-      </div>
-
-      <div class="grid3">
-        <div class="field"><label for="fReviews">리뷰 수</label><input id="fReviews" type="number" min="0" inputmode="numeric" placeholder="예: 42"></div>
-        <div class="field"><label for="fRating">평점 <span class="hint">(0~5)</span></label><input id="fRating" type="number" min="0" max="5" step="0.1" inputmode="decimal" placeholder="예: 4.3"></div>
-        <div class="field"><label for="fPhotos">사진 수</label><input id="fPhotos" type="number" min="0" inputmode="numeric" placeholder="예: 18"></div>
-        <div class="field"><label for="fKeywords">대표 키워드 수</label><input id="fKeywords" type="number" min="0" inputmode="numeric" placeholder="예: 3"></div>
-        <div class="field"><label for="fCompetitors">주변 경쟁 업체 수 <span class="hint">(대략)</span></label><input id="fCompetitors" type="number" min="0" inputmode="numeric" placeholder="예: 15"></div>
-        <div class="field"><label for="fNews">최근 소식</label>
-          <select id="fNews">
-            <option value="none">소식 없음</option>
-            <option value="old">있지만 오래됨</option>
-            <option value="month">최근 1개월 내</option>
-            <option value="recent">최근 1주 내</option>
-          </select></div>
-        <div class="field"><label for="fReply">리뷰 답글</label>
-          <select id="fReply">
-            <option value="none">답글 없음</option>
-            <option value="sometimes">가끔 답글</option>
-            <option value="regular">꾸준히 답글</option>
-          </select></div>
-        <div class="field"><label for="fInfo">기본 정보 완성도 <span class="hint">메뉴·영업시간·가격</span></label>
-          <select id="fInfo">
-            <option value="low">부족함</option>
-            <option value="mid">보통</option>
-            <option value="high">잘 갖춰짐</option>
-          </select></div>
-        <div class="field"><label for="fMainPhoto">대표 사진</label>
-          <select id="fMainPhoto">
-            <option value="weak">어둡거나 아쉬움</option>
-            <option value="ok">무난함</option>
-            <option value="good">눈에 띄게 좋음</option>
-          </select></div>
-      </div>
-
-      <div class="grid">
-        <label class="checkline"><input type="checkbox" id="fCoupon"> 쿠폰·혜택이 등록돼 있어요</label>
-        <label class="checkline"><input type="checkbox" id="fInsta"> 인스타그램이 연동돼 있어요</label>
-        <label class="checkline"><input type="checkbox" id="fBooking"> 예약·주문 기능이 켜져 있어요</label>
-        <label class="checkline"><input type="checkbox" id="fOwner"> 사장님이 직접 운영해요 <span style="color:var(--muted);font-weight:400">(교육 제안 참고)</span></label>
-      </div>
-
-      <div class="field" style="margin-top:12px"><label for="fMemo">현장 메모</label>
-        <textarea id="fMemo" placeholder="예: 점심엔 손님 많은데 플레이스 사진이 오래됨. 사장님 젊고 친절함."></textarea></div>
-
-      <div class="btn-row">
-        <button class="btn btn-gold" type="submit" id="btnSave">분석해서 후보에 추가</button>
-        <button class="btn btn-ghost" type="button" id="btnCancelEdit" style="display:none">수정 취소</button>
-      </div>
-    </form>
-  </section>
-
-  <section class="card">
-    <h2>영업 현황</h2>
-    <p class="sub">후보부터 계약까지, 지금 어디까지 왔는지 한눈에 봅니다.</p>
-    <div class="stats">
-      <div class="stat"><div class="v" id="stTotal">0</div><div class="k">전체 후보</div></div>
-      <div class="stat"><div class="v" id="stAvg">–</div><div class="k">평균 경쟁력 점수</div></div>
-      <div class="stat"><div class="v" id="stHot">0</div><div class="k">기회 높은 업체</div></div>
-      <div class="stat"><div class="v" id="stDeal">0</div><div class="k">계약</div></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>3. 후보 업체와 제안 포인트</h2>
-    <p class="sub">영업 기회 점수가 높은 순으로 보여줍니다. 상태는 후보 → 방문 → 제안 → 계약 순으로 바꿔 주세요.</p>
-    <div class="filters" id="filters"></div>
-    <div id="bizList"></div>
-    <div class="btn-row" style="margin-top:6px">
-      <button class="btn btn-ghost" type="button" id="btnExample">예시 업체로 먼저 보기</button>
-      <button class="btn btn-ghost" type="button" id="btnClearExamples" style="display:none">예시 지우기</button>
-    </div>
-  </section>
-
-  <section class="card" id="scriptCard" style="display:none">
-    <h2 id="scriptTitle">영업 멘트</h2>
-    <p class="sub">업체 약점을 근거로 만든 문구예요. 상황에 맞게 다듬어 쓰세요.</p>
-    <div class="tabs">
-      <button class="chip on" type="button" data-script="visit">방문 멘트</button>
-      <button class="chip" type="button" data-script="dm">DM·문자</button>
-      <button class="chip" type="button" data-script="call">전화 멘트</button>
-    </div>
-    <div class="script-box" id="scriptBox"></div>
-    <div class="btn-row" style="margin-top:12px">
-      <button class="btn btn-gold" type="button" id="btnCopyScript">멘트 복사</button>
-      <button class="btn btn-ghost" type="button" id="btnCloseScript">닫기</button>
-    </div>
-  </section>
-
-  <footer>
-    브링키 플레이스 영업 키트 · 입력한 업체 정보는 이 기기에만 저장됩니다.<br>
-    점수는 직접 확인해 입력한 정보 기준이며, 실제 순위를 보장하지 않습니다.
-  </footer>
+<header><div class="head">
+<span class="badge"><span class="dot"></span>브링키 플레이스 영업 키트</span>
+<h1>실제 데이터로 보는<br><span class="gold">어느 가게에, 무엇을 제안할지</span></h1>
+<p class="lead">네이버 지도에서 <strong>실제로 수집한 업체 데이터</strong>를 내장했어요. 브랜드명을 넣으면 경쟁 업체 평균과 비교해 약점, 제안 상품, 영업 멘트까지 바로 나와요.</p>
+</div></header>
+<div class="wrap">
+<section class="card">
+<h2>내장 데이터셋</h2>
+<p class="sub">아래 데이터는 실제로 수집한 값이에요. 지어낸 숫자는 없어요.</p>
+<div class="source">
+<span class="chip">출처 · 네이버 지도 ‘강릉 카페’ 검색 상위 20곳</span>
+<span class="chip">수집일 · 2026-12-18</span>
+<span class="chip">항목 · 상호 / 주소(강릉시) / 리뷰 수 / 평점</span>
 </div>
-
+<div class="notice"><strong>왜 이렇게 만들었나요?</strong> 웹앱은 네이버를 직접 크롤링할 수 없어요(네이버가 막아둬요). 그래서 말랑이가 브라우저로 실제로 긁어온 데이터를 앱에 내장하는 방식으로 설계했어요. 다른 지역·업종이 필요하면 맨 아래 <strong>새 데이터 요청</strong>에서 요청 문구를 만들어 말랑이에게 보내주세요. 수집해서 앱 데이터를 교체해 드려요.</div>
+<div class="stats" id="stats"></div>
+</section>
+<section class="card">
+<h2>브랜드명 + 주소로 찾기</h2>
+<p class="sub">영업할 업체를 입력하면 내장 데이터에서 찾아 경쟁 업체(같은 데이터셋)와 비교해요. 목록에 없으면 리뷰 수·평점을 직접 넣어 비교할 수 있어요.</p>
+<div class="grid2">
+<div><label for="qName">브랜드명</label><input id="qName" type="text" placeholder="예: 모뉴먼트" autocomplete="off"></div>
+<div><label for="qAddr">주소 <span class="hint">(선택)</span></label><input id="qAddr" type="text" placeholder="예: 강릉시 ○○로 123" autocomplete="off"></div>
+<div><label for="qReviews">리뷰 수 <span class="hint">(목록에 없을 때만)</span></label><input id="qReviews" type="number" min="0" inputmode="numeric" placeholder="예: 320"></div>
+<div><label for="qRating">평점 <span class="hint">(목록에 없을 때만, 0~5)</span></label><input id="qRating" type="number" min="0" max="5" step="0.01" inputmode="decimal" placeholder="예: 4.62"></div>
+</div>
+<div class="btn-row">
+<button class="btn btn-gold" id="btnFind" type="button">경쟁 비교하기</button>
+<button class="btn btn-ghost" id="btnExample" type="button">예시로 보기 (모뉴먼트)</button>
+</div>
+<p class="sub" id="findMsg" style="margin:12px 0 0"></p>
+</section>
+<section class="card">
+<h2>영업 후보 목록</h2>
+<p class="sub">영업 기회 점수는 리뷰 수가 적을수록, 평점이 경쟁 평균보다 낮을수록 높아요. 업체를 누르면 상세 비교가 열려요.</p>
+<div class="toolbar">
+<div class="grow"><label for="search">업체 검색</label><input id="search" type="text" placeholder="상호 입력" autocomplete="off"></div>
+<div class="sel"><label for="sort">정렬</label><select id="sort">
+<option value="opp">영업 기회 높은 순</option><option value="reviewsAsc">리뷰 적은 순</option>
+<option value="reviewsDesc">리뷰 많은 순</option><option value="ratingAsc">평점 낮은 순</option>
+<option value="ratingDesc">평점 높은 순</option><option value="name">이름 순</option></select></div>
+<div class="sel"><label for="statusFilter">파이프라인</label><select id="statusFilter">
+<option value="">전체 상태</option><option value="후보">후보</option><option value="방문">방문</option>
+<option value="제안">제안</option><option value="계약">계약</option><option value="보류">보류</option></select></div>
+</div>
+<div class="biz-list" id="bizList"></div>
+</section>
+<section class="card" id="detailCard" hidden><div id="detail"></div></section>
+<section class="card">
+<h2>새 지역·업종 데이터 요청</h2>
+<p class="sub">다른 상권이 필요하면 아래를 채워 요청 문구를 만들고, 복사해서 말랑이에게 보내주세요. 네이버 지도에서 실제로 수집해 이 앱 데이터를 교체해 드려요.</p>
+<div class="grid3">
+<div><label for="rRegion">지역</label><input id="rRegion" type="text" placeholder="예: 강릉 교동" autocomplete="off"></div>
+<div><label for="rCategory">업종</label><input id="rCategory" type="text" placeholder="예: 미용실" autocomplete="off"></div>
+<div><label for="rRadius">반경 <span class="hint">(선택)</span></label><input id="rRadius" type="text" placeholder="예: 500m" autocomplete="off"></div>
+</div>
+<div style="margin-top:14px"><label for="rBrand">중심 브랜드명 + 주소 <span class="hint">(특정 업체 기준이면)</span></label>
+<input id="rBrand" type="text" placeholder="예: ○○카페, 강릉시 ○○로 123" autocomplete="off"></div>
+<div class="btn-row">
+<button class="btn btn-dark" id="btnRequest" type="button">요청 문구 만들기</button>
+<button class="btn btn-ghost" id="btnCopyRequest" type="button">문구 복사</button>
+</div>
+<div style="margin-top:14px"><label for="requestText">요청 문구</label>
+<textarea id="requestText" readonly placeholder="위 항목을 채우고 ‘요청 문구 만들기’를 눌러주세요."></textarea></div>
+</section>
+<p class="foot">데이터 출처: 네이버 지도 ‘강릉 카페’ 검색 상위 20곳 · 수집일 2026-12-18<br>
+일부 리뷰 수는 네이버 표시 기준의 약수(예: 13,000)이며, 평점이 없는 업체는 수집 시점에 확인되지 않은 값이에요.<br>
+파이프라인 상태와 메모는 이 기기 브라우저에만 저장돼요.</p>
+</div>
 <div class="toast" id="toast"></div>
-
 <script>
 "use strict";
-/* ===== 순수 로직 (테스트 가능) ===== */
-function num(v){ var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
+/* ===== 내장 실데이터: 2026-12-18 네이버 지도 '강릉 카페' 상위 20 =====
+   rating null = 수집 시점에 평점 미확인 (지어내지 않음)
+   address: 도로명까지 확인되지 않아 '강릉시'까지만 표기 */
+const DATASET = {
+  source: "네이버 지도 ‘강릉 카페’ 검색 상위 20곳",
+  collectedAt: "2026-12-18",
+  items: [
+    {name:"엔드투앤드",     address:"강릉시", reviews:7349,  rating:4.79},
+    {name:"바이닐강릉",     address:"강릉시", reviews:1246,  rating:null},
+    {name:"강릉빵다방",     address:"강릉시", reviews:7977,  rating:4.54},
+    {name:"미유키말차",     address:"강릉시", reviews:580,   rating:4.96},
+    {name:"아라프라",       address:"강릉시", reviews:203,   rating:null},
+    {name:"허스크밀",       address:"강릉시", reviews:4450,  rating:null},
+    {name:"홍제멘션",       address:"강릉시", reviews:3578,  rating:4.93},
+    {name:"도깨비젤라또",   address:"강릉시", reviews:1979,  rating:null},
+    {name:"테라로사경포",   address:"강릉시", reviews:13000, rating:null},
+    {name:"카페툇마루",     address:"강릉시", reviews:18000, rating:null},
+    {name:"그리우니",       address:"강릉시", reviews:5673,  rating:4.87},
+    {name:"카페뤼미에르",   address:"강릉시", reviews:5654,  rating:4.41},
+    {name:"정남미명과",     address:"강릉시", reviews:5094,  rating:null},
+    {name:"갤러리밥스",     address:"강릉시", reviews:13000, rating:4.38},
+    {name:"강릉이래요",     address:"강릉시", reviews:4595,  rating:null},
+    {name:"모뉴먼트",       address:"강릉시", reviews:438,   rating:null},
+    {name:"초당커피정미소", address:"강릉시", reviews:5435,  rating:null},
+    {name:"보사노바",       address:"강릉시", reviews:10000, rating:4.57},
+    {name:"테라로사신라",   address:"강릉시", reviews:717,   rating:null},
+    {name:"어바웃유",       address:"강릉시", reviews:525,   rating:null}
+  ]
+};
+const STATUSES = ["후보","방문","제안","계약","보류"];
+const LS_KEY = "placeSalesKitV2";
 
-function scoreBusiness(b){
-  var reviews = num(b.reviews), rating = Math.min(5, num(b.rating)),
-      photos = num(b.photos), keywords = num(b.keywords), competitors = num(b.competitors);
-  var parts = [];
-  function add(key,label,pts,max){ parts.push({key:key,label:label,pts:pts,max:max}); return pts; }
-
-  var reviewPts = reviews>=300?20 : reviews>=100?16 : reviews>=50?12 : reviews>=20?8 : reviews>=5?4 : reviews>0?2 : 0;
-  var ratingPts = rating>=4.5?10 : rating>=4.0?8 : rating>=3.5?5 : rating>0?2 : 0;
-  var photoPts  = photos>=100?15 : photos>=50?12 : photos>=20?9 : photos>=5?5 : photos>0?2 : 0;
-  var newsPts   = b.news==="recent"?10 : b.news==="month"?6 : b.news==="old"?2 : 0;
-  var couponPts = b.coupon?5:0;
-  var keywordPts= keywords>=10?10 : keywords>=5?7 : keywords>=1?4 : 0;
-  var instaPts  = b.insta?5:0;
-  var replyPts  = b.reply==="regular"?10 : b.reply==="sometimes"?5 : 0;
-  var infoPts   = b.info==="high"?10 : b.info==="mid"?6 : 2;
-  var mainPts   = b.mainPhoto==="good"?5 : b.mainPhoto==="ok"?3 : 0;
-  var bookingPts= b.booking?0:0; /* 예약 기능은 약점 판단에만 사용 */
-
-  var total = add("reviews","리뷰 수",reviewPts,20)
-            + add("rating","평점",ratingPts,10)
-            + add("photos","사진 수",photoPts,15)
-            + add("news","최근 소식",newsPts,10)
-            + add("coupon","쿠폰·혜택",couponPts,5)
-            + add("keywords","대표 키워드",keywordPts,10)
-            + add("insta","인스타 연동",instaPts,5)
-            + add("reply","리뷰 답글",replyPts,10)
-            + add("info","기본 정보",infoPts,10)
-            + add("mainPhoto","대표 사진",mainPts,5);
-
-  var grade = total>=80?"A · 강함" : total>=60?"B · 보통" : total>=40?"C · 약함" : "D · 매우 약함";
-
-  /* 영업 기회: 플레이스가 약할수록 + 경쟁이 치열할수록 높다 */
-  var competitionBonus = competitors>=20?18 : competitors>=10?12 : competitors>=5?6 : competitors>0?3 : 0;
-  var opportunity = Math.round(Math.min(100, (100-total)*0.82 + competitionBonus));
-  var competitionLevel = competitors>=20?"경쟁 치열" : competitors>=10?"경쟁 보통 이상" : competitors>=5?"경쟁 보통" : competitors>0?"경쟁 낮음" : "경쟁 미확인";
-
-  var weaknesses = [];
-  if(reviews < 20) weaknesses.push("리뷰가 "+reviews+"개로 적어, 처음 보는 손님이 신뢰하기 어려워요.");
-  else if(reviews < 50) weaknesses.push("리뷰 "+reviews+"개, 경쟁 업체보다 적으면 검색에서 밀릴 수 있어요.");
-  if(rating > 0 && rating < 4.0) weaknesses.push("평점 "+rating.toFixed(1)+"점으로, 낮은 평가 관리가 필요해 보여요.");
-  if(photos < 20) weaknesses.push("사진이 "+photos+"장으로 적어 가게 분위기가 잘 안 보여요.");
-  if(b.mainPhoto === "weak" || !b.mainPhoto) weaknesses.push("대표 사진이 눈에 띄지 않아 클릭을 놓치고 있을 수 있어요.");
-  if(b.news === "none" || !b.news) weaknesses.push("소식이 없어 영업 중인지, 이벤트가 있는지 알 수 없어요.");
-  else if(b.news === "old") weaknesses.push("소식이 오래돼 관리가 멈춘 가게처럼 보여요.");
-  if(!b.coupon) weaknesses.push("쿠폰·혜택이 없어 방문을 결정할 한 방이 부족해요.");
-  if(keywords < 5) weaknesses.push("대표 키워드가 "+keywords+"개로 적어 검색 노출 기회가 적어요.");
-  if(!b.insta) weaknesses.push("인스타그램이 연동되지 않아 단골과 이어지는 통로가 없어요.");
-  if(b.reply === "none" || !b.reply) weaknesses.push("리뷰 답글이 없어 손님 응대가 안 보이는 상태예요.");
-  else if(b.reply === "sometimes") weaknesses.push("리뷰 답글이 들쭉날쭉해 응대 인상이 약해요.");
-  if(b.info === "low" || !b.info) weaknesses.push("메뉴·가격·영업시간 정보가 부족해 전화 문의로 이어지기 어려워요.");
-  if(!b.booking) weaknesses.push("예약·주문 기능이 꺼져 있어 바로 행동으로 이어지지 않아요.");
-  if(weaknesses.length === 0) weaknesses.push("눈에 띄는 약점이 적어요. 유지 관리와 콘텐츠 확장으로 제안해 보세요.");
-
-  /* 제안 상품 추천 */
-  var placeNeed = (b.news==="none"||b.news==="old"||!b.news?2:0) + (!b.coupon?1:0)
-                + (keywords<5?2:0) + (b.info==="low"||!b.info?2:0)
-                + (b.reply==="none"||!b.reply?1:0) + (!b.booking?1:0);
-  var reelsNeed = (photos<20?2:0) + (!b.insta?2:0) + (b.mainPhoto==="weak"||!b.mainPhoto?1:0);
-  var products = [];
-  if(placeNeed >= 3) products.push({name:"플레이스 관리 대행", why:"소식·키워드·정보처럼 플레이스 기본기가 비어 있어, 세팅만 해도 달라지는 구간이에요."});
-  if(reelsNeed >= 3) products.push({name:"릴스·숏폼 대행", why:"사진과 인스타 연결이 약해, 영상으로 분위기를 보여주는 게 빠른 길이에요."});
-  if(b.owner) products.push({name:"사장님 직접 운영 교육", why:"사장님이 직접 운영하시니, 한 번 배워 스스로 굴리는 방식이 잘 맞아요."});
-  if(products.length === 0) products.push({name:"플레이스 점검 + 콘텐츠 확장", why:"기본기는 갖춰져 있어, 소식·릴스로 단골을 늘리는 방향을 제안해 보세요."});
-  if(products.length === 1 && placeNeed > 0 && products[0].name !== "플레이스 관리 대행")
-    products.push({name:"플레이스 기본 세팅", why:"키워드·소식·쿠폰 같은 기본 세팅을 함께 묶으면 제안이 단단해져요."});
-
-  return { total:total, grade:grade, parts:parts, opportunity:opportunity,
-           competitionLevel:competitionLevel, weaknesses:weaknesses, products:products,
-           placeNeed:placeNeed, reelsNeed:reelsNeed };
+/* ===== 순수 로직 (테스트 대상) ===== */
+function fmt(n){ return Math.round(n).toLocaleString("ko-KR"); }
+function avg(arr){ return arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0; }
+function median(arr){
+  if(!arr.length) return 0;
+  const s=[...arr].sort((a,b)=>a-b), m=Math.floor(s.length/2);
+  return s.length%2 ? s[m] : (s[m-1]+s[m])/2;
 }
-
-function buildScripts(b, s){
-  var name = b.name || "사장님 가게";
-  var weak1 = s.weaknesses[0] || "";
-  var weak2 = s.weaknesses[1] || "";
-  var product = s.products[0] ? s.products[0].name : "플레이스 관리";
-  var region = b.region ? b.region+" " : "";
-  var visit =
-"안녕하세요, 사장님. "+region+"소상공인 마케팅을 돕는 브링키 김정호입니다.\n\n"
-+"오며 가며 "+name+" 플레이스를 봤는데, 가게는 좋은데 온라인에서 보이는 모습이 아쉬워서 들렀어요. "
-+weak1+(weak2?" "+weak2:"")+"\n\n"
-+"손님들은 오기 전에 플레이스부터 보고 결정하시거든요. 저희가 "+product+"으로 이 부분을 정리해 드리면, "
-+"검색에서 보이는 모습부터 달라집니다. 5분만 시간 주시면, 지금 상태와 바꿀 수 있는 부분을 화면으로 보여드릴게요.";
-  var dm =
-"안녕하세요, "+name+" 사장님. 강릉에서 소상공인 마케팅을 돕는 브링키입니다.\n"
-+"플레이스를 보다가 연락드려요. "+weak1+"\n"
-+"저희가 "+product+"으로 정리해 드릴 수 있는데, 간단한 점검 결과 먼저 보내드려도 될까요? 부담 없이 보시고 판단하시면 됩니다.";
-  var call =
-"안녕하세요, "+name+" 사장님 맞으시죠? 소상공인 마케팅 브링키 김정호입니다.\n"
-+"다름이 아니라, 사장님 가게 플레이스를 확인하다가 아쉬운 부분이 보여서 전화드렸어요. "+weak1+"\n"
-+"방문해서 5분 정도, 지금 상태와 개선 방법을 보여드리고 싶은데 편하신 시간 있으실까요?";
-  return { visit:visit, dm:dm, call:call };
+function datasetStats(items){
+  const reviews = items.map(i=>i.reviews);
+  const ratings = items.filter(i=>i.rating!=null).map(i=>i.rating);
+  return {
+    count: items.length,
+    reviewAvg: avg(reviews),
+    reviewMedian: median(reviews),
+    reviewMax: Math.max(...reviews),
+    reviewMin: Math.min(...reviews),
+    ratingAvg: ratings.length ? avg(ratings) : null,
+    ratingCount: ratings.length
+  };
 }
-
-function naverMapUrl(region, industry){
-  var q = ((region||"")+" "+(industry||"")).trim();
-  return "https://map.naver.com/p/search/"+encodeURIComponent(q);
+/* 영업 기회 점수 0~100: 리뷰 부족(로그 스케일, 최대 70) + 평점 열세(최대 30, 평점 없으면 중립 12) */
+function opportunityScore(biz, stats){
+  const lo = Math.log10(Math.max(1, stats.reviewMin));
+  const hi = Math.log10(Math.max(10, stats.reviewMax));
+  const me = Math.log10(Math.max(1, biz.reviews));
+  const reviewPart = hi>lo ? 70 * (1 - (me-lo)/(hi-lo)) : 35;
+  let ratingPart;
+  if(biz.rating==null || stats.ratingAvg==null){ ratingPart = 12; }
+  else{
+    const gap = stats.ratingAvg - biz.rating; /* 양수면 평균보다 낮음 */
+    ratingPart = Math.max(0, Math.min(30, 15 + gap*60));
+  }
+  return Math.max(0, Math.min(100, Math.round(reviewPart + ratingPart)));
 }
-function naverSearchUrl(region, industry){
-  var q = ((region||"")+" "+(industry||"")).trim();
-  return "https://search.naver.com/search.naver?query="+encodeURIComponent(q);
+function reviewRank(biz, items){
+  return [...items].sort((a,b)=>b.reviews-a.reviews).findIndex(i=>i.name===biz.name)+1;
 }
-
-/* ===== 화면 로직 ===== */
-if (typeof document !== "undefined" && document.getElementById("app")) {
-  var KEY = "bringkey-place-sales-v1";
-  var STATUSES = ["후보","방문","제안","계약","보류"];
-  var businesses = load();
-  var filter = "전체";
-  var editingId = null;
-  var scriptBizId = null;
-  var scriptKind = "visit";
-
-  function load(){ try{ var v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(businesses)); }catch(e){} }
-  function $(id){ return document.getElementById(id); }
-  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-  var toastTimer = null;
-  function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
-    clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2400); }
-  function copyText(text, okMsg){
-    function done(){ toast(okMsg||"복사했어요."); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
-    } else fallback();
-    function fallback(){
-      var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); done(); }catch(e){ toast("복사가 안 돼요. 길게 눌러 복사해 주세요."); }
-      document.body.removeChild(ta);
-    }
+function weaknesses(biz, stats, items){
+  const out = [];
+  const ratio = stats.reviewAvg ? biz.reviews/stats.reviewAvg : 1;
+  if(ratio < 0.3) out.push("리뷰 수가 경쟁 평균("+fmt(stats.reviewAvg)+"개)의 "+Math.round(ratio*100)+"% 수준이에요. 네이버 지도에서 검색해도 아래쪽에 묻히기 쉬워요.");
+  else if(ratio < 0.7) out.push("리뷰 수가 경쟁 평균("+fmt(stats.reviewAvg)+"개)보다 적어요. 상위 업체와의 격차를 줄일 리뷰 확보가 필요해요.");
+  else if(ratio < 1.2) out.push("리뷰 수는 경쟁 평균 수준이에요. 이제는 리뷰의 질과 답글, 소식으로 차별화할 단계예요.");
+  else out.push("리뷰 수는 경쟁 평균을 웃돌아요. 플레이스보다 인스타·릴스 같은 외부 유입이 다음 과제예요.");
+  if(biz.rating!=null && stats.ratingAvg!=null){
+    if(biz.rating < stats.ratingAvg - 0.15) out.push("평점 "+biz.rating.toFixed(2)+"로 경쟁 평균("+stats.ratingAvg.toFixed(2)+")보다 낮아요. 낮은 리뷰에 답글이 없으면 첫인상에서 손해예요.");
+    else if(biz.rating > stats.ratingAvg + 0.15) out.push("평점 "+biz.rating.toFixed(2)+"로 경쟁 평균("+stats.ratingAvg.toFixed(2)+")보다 높아요. 이 강점을 리뷰 수로 연결하면 순위가 올라가요.");
+  } else {
+    out.push("평점은 수집 시점에 확인되지 않았어요. 방문 전 플레이스에서 평점과 최근 리뷰 답글 여부를 직접 확인하세요.");
   }
-
-  /* 후보 찾기 */
-  $("btnMap").addEventListener("click", function(){
-    var r=$("qRegion").value.trim(), i=$("qIndustry").value.trim();
-    if(!r && !i){ toast("지역이나 업종을 먼저 입력해 주세요."); return; }
-    window.open(naverMapUrl(r,i), "_blank");
-  });
-  $("btnSearch").addEventListener("click", function(){
-    var r=$("qRegion").value.trim(), i=$("qIndustry").value.trim();
-    if(!r && !i){ toast("지역이나 업종을 먼저 입력해 주세요."); return; }
-    window.open(naverSearchUrl(r,i), "_blank");
-  });
-
-  /* 폼 */
-  function readForm(){
-    return {
-      name: $("fName").value.trim(),
-      industry: $("fIndustry").value,
-      region: $("fRegion").value.trim(),
-      phone: $("fPhone").value.trim(),
-      reviews: num($("fReviews").value),
-      rating: Math.min(5, num($("fRating").value)),
-      photos: num($("fPhotos").value),
-      keywords: num($("fKeywords").value),
-      competitors: num($("fCompetitors").value),
-      news: $("fNews").value,
-      reply: $("fReply").value,
-      info: $("fInfo").value,
-      mainPhoto: $("fMainPhoto").value,
-      coupon: $("fCoupon").checked,
-      insta: $("fInsta").checked,
-      booking: $("fBooking").checked,
-      owner: $("fOwner").checked,
-      memo: $("fMemo").value.trim()
-    };
+  const rank = reviewRank(biz, items);
+  if(rank > 0) out.push("리뷰 수 기준 경쟁 "+items.length+"곳 중 "+rank+"위예요.");
+  return out;
+}
+function offers(biz, stats){
+  const ratio = stats.reviewAvg ? biz.reviews/stats.reviewAvg : 1;
+  const list = [];
+  if(ratio < 0.7){
+    list.push({title:"플레이스 관리 대행", pri:"1순위 제안",
+      desc:"리뷰 확보 캠페인, 소식·쿠폰 등록, 대표 사진과 키워드 정비로 지도 노출 순위를 끌어올리는 패키지예요. 지금 격차가 가장 큰 지점이라 효과가 눈에 보여요."});
+    list.push({title:"릴스·숏폼 대행", pri:"함께 제안",
+      desc:"인스타 릴스로 신규 손님을 만들고, 그 손님이 플레이스 리뷰로 이어지게 연결해요. 리뷰가 적은 가게일수록 외부 유입이 필요해요."});
+  } else if(ratio < 1.2){
+    list.push({title:"플레이스 관리 대행", pri:"1순위 제안",
+      desc:"리뷰 답글, 소식 발행, 시즌 메뉴 사진 교체처럼 꾸준함이 필요한 관리를 맡아 상위권으로 밀어올리는 패키지예요."});
+    list.push({title:"사장님 직접 운영 교육", pri:"함께 제안",
+      desc:"기본은 갖춰진 가게라, 사장님이 직접 플레이스와 인스타를 운영할 수 있게 가르치는 개인과외·단체강의가 잘 맞아요."});
+  } else {
+    list.push({title:"릴스·숏폼 대행", pri:"1순위 제안",
+      desc:"플레이스는 이미 강해요. 인스타·유튜브 숏폼으로 검색 밖 손님까지 데려오는 확장이 다음 단계예요."});
+    list.push({title:"사장님 직접 운영 교육", pri:"함께 제안",
+      desc:"잘되는 가게의 운영 노하우를 콘텐츠로 만드는 법, 직원 교육까지 묶어 제안하면 좋아요."});
   }
-  function fillForm(b){
-    $("fName").value=b.name||""; $("fIndustry").value=b.industry||"카페·베이커리";
-    $("fRegion").value=b.region||""; $("fPhone").value=b.phone||"";
-    $("fReviews").value=b.reviews||""; $("fRating").value=b.rating||"";
-    $("fPhotos").value=b.photos||""; $("fKeywords").value=b.keywords||"";
-    $("fCompetitors").value=b.competitors||"";
-    $("fNews").value=b.news||"none"; $("fReply").value=b.reply||"none";
-    $("fInfo").value=b.info||"low"; $("fMainPhoto").value=b.mainPhoto||"weak";
-    $("fCoupon").checked=!!b.coupon; $("fInsta").checked=!!b.insta;
-    $("fBooking").checked=!!b.booking; $("fOwner").checked=!!b.owner;
-    $("fMemo").value=b.memo||"";
+  if(biz.rating!=null && stats.ratingAvg!=null && biz.rating < stats.ratingAvg - 0.15){
+    list.push({title:"리뷰 답글·평점 회복 관리", pri:"긴급",
+      desc:"낮은 평점 리뷰에 정중한 답글을 달고, 재방문 쿠폰으로 좋은 리뷰를 쌓아 평점을 회복하는 관리예요."});
   }
-  function resetForm(){
-    editingId=null;
-    $("bizForm").reset();
-    $("formTitle").textContent="2. 업체 상태 입력";
-    $("btnSave").textContent="분석해서 후보에 추가";
-    $("btnCancelEdit").style.display="none";
-  }
-  $("btnCancelEdit").addEventListener("click", resetForm);
-
-  $("bizForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var data = readForm();
-    if(!data.name){ toast("업체명을 입력해 주세요."); $("fName").focus(); return; }
-    if(editingId){
-      for(var i=0;i<businesses.length;i++){
-        if(businesses[i].id===editingId){
-          var keep={id:businesses[i].id,status:businesses[i].status,example:businesses[i].example,createdAt:businesses[i].createdAt};
-          businesses[i]=Object.assign({},data,keep);
-          break;
-        }
-      }
-      toast(data.name+" 정보를 수정했어요.");
-    } else {
-      data.id = "b"+Date.now()+Math.floor(Math.random()*1000);
-      data.status = "후보"; data.example=false; data.createdAt=Date.now();
-      businesses.unshift(data);
-      var s = scoreBusiness(data);
-      toast(data.name+" 추가 완료 · 경쟁력 "+s.total+"점, 영업 기회 "+s.opportunity+"점");
-    }
-    save(); resetForm(); render();
-    document.querySelector("#bizList").scrollIntoView({behavior:"smooth",block:"start"});
-  });
-
-  /* 예시 */
-  var EXAMPLES = [
-    {name:"예시 · 골목 작은 카페",industry:"카페·베이커리",region:"강릉 교동",phone:"",
-     reviews:18,rating:4.6,photos:9,keywords:2,competitors:16,news:"none",reply:"none",
-     info:"low",mainPhoto:"weak",coupon:false,insta:false,booking:false,owner:true,
-     memo:"가상 예시입니다. 맛은 좋은데 플레이스가 비어 있는 전형적인 후보.",status:"후보"},
-    {name:"예시 · 동네 고깃집",industry:"음식점",region:"강릉 포남동",phone:"",
-     reviews:132,rating:4.2,photos:64,keywords:6,competitors:22,news:"old",reply:"sometimes",
-     info:"mid",mainPhoto:"ok",coupon:false,insta:true,booking:false,owner:false,
-     memo:"가상 예시입니다. 리뷰는 있는데 소식·쿠폰이 멈춘 경우.",status:"방문"},
-    {name:"예시 · 인기 베이커리",industry:"카페·베이커리",region:"강릉 초당동",phone:"",
-     reviews:486,rating:4.8,photos:210,keywords:12,competitors:9,news:"recent",reply:"regular",
-     info:"high",mainPhoto:"good",coupon:true,insta:true,booking:true,owner:true,
-     memo:"가상 예시입니다. 기본기가 강한 업체는 콘텐츠 확장으로 제안.",status:"후보"}
+  return list;
+}
+function scripts(biz, stats){
+  const ratioPct = stats.reviewAvg ? Math.round(biz.reviews/stats.reviewAvg*100) : 100;
+  const fact = biz.reviews < stats.reviewAvg
+    ? "네이버 지도에서 강릉 카페를 검색하면 상위 가게들은 리뷰가 평균 "+fmt(stats.reviewAvg)+"개인데, "+biz.name+"은 "+fmt(biz.reviews)+"개("+ratioPct+"%)라 검색 결과에서 아래쪽에 묻혀 있어요."
+    : "네이버 지도에서 "+biz.name+" 리뷰가 "+fmt(biz.reviews)+"개로 경쟁 평균("+fmt(stats.reviewAvg)+"개)을 웃돌 만큼 잘하고 계세요.";
+  return [
+    {type:"방문 멘트 (30초)", text:"안녕하세요, 강릉에서 소상공인 마케팅 교육을 하는 브링키 김정호입니다. "+fact+" 맛이랑 분위기는 좋은데 지도에서 안 보이면 손님이 못 찾아오거든요. 리뷰랑 플레이스 관리로 순위를 올리는 방법을 5분만 설명드려도 될까요?"},
+    {type:"DM·문자", text:"안녕하세요, 브링키 김정호입니다. "+fact+" 플레이스 관리와 릴스 홍보를 함께 맡아드리고 있는데, "+biz.name+"에 맞는 무료 진단 자료를 보내드려도 될까요?"},
+    {type:"전화 멘트", text:"안녕하세요, 강릉 브링키 김정호입니다. 네이버 지도 기준으로 "+biz.name+" 플레이스를 분석해봤는데요, "+fact+" 사장님이 직접 하실 수 있는 방법부터 알려드리는 교육도 하고 있어요. 잠깐 통화 가능하실까요?"}
   ];
-  $("btnExample").addEventListener("click", function(){
-    if(businesses.some(function(b){return b.example;})){ toast("예시가 이미 들어 있어요."); return; }
-    EXAMPLES.forEach(function(ex,idx){
-      var copy=Object.assign({},ex);
-      copy.id="ex"+Date.now()+idx; copy.example=true; copy.createdAt=Date.now()-idx;
-      businesses.push(copy);
-    });
-    save(); render(); toast("예시 업체 3곳을 넣었어요. 실제 업체가 아니에요.");
-  });
-  $("btnClearExamples").addEventListener("click", function(){
-    businesses=businesses.filter(function(b){return !b.example;});
-    save(); render(); toast("예시를 지웠어요.");
-  });
-
-  /* 필터 */
-  function renderFilters(){
-    var all=["전체"].concat(STATUSES);
-    $("filters").innerHTML=all.map(function(f){
-      var count=f==="전체"?businesses.length:businesses.filter(function(b){return b.status===f;}).length;
-      return '<button type="button" class="chip'+(filter===f?" on":"")+'" data-filter="'+f+'">'+f+" "+count+"</button>";
-    }).join("");
-    Array.prototype.forEach.call($("filters").querySelectorAll("[data-filter]"),function(btn){
-      btn.addEventListener("click",function(){ filter=btn.getAttribute("data-filter"); render(); });
-    });
-  }
-
-  function scoreColor(total){ return total>=60?"var(--green)":total>=40?"var(--orange)":"var(--red)"; }
-
-  function render(){
-    renderFilters();
-    var scored=businesses.map(function(b){ return {b:b,s:scoreBusiness(b)}; });
-    $("stTotal").textContent=businesses.length;
-    $("stAvg").textContent=businesses.length?Math.round(scored.reduce(function(a,x){return a+x.s.total;},0)/businesses.length):"–";
-    $("stHot").textContent=scored.filter(function(x){return x.s.opportunity>=65 && x.b.status!=="계약";}).length;
-    $("stDeal").textContent=businesses.filter(function(b){return b.status==="계약";}).length;
-    $("btnClearExamples").style.display=businesses.some(function(b){return b.example;})?"":"none";
-
-    var list=scored.filter(function(x){ return filter==="전체"||x.b.status===filter; })
-                   .sort(function(a,b){ return b.s.opportunity-a.s.opportunity; });
-
-    if(businesses.length===0){
-      $("bizList").innerHTML='<div class="empty"><div class="big">아직 후보 업체가 없어요</div>'
-        +"위에서 지역·업종으로 업체를 찾고, 플레이스 상태를 입력해 첫 후보를 추가해 보세요.<br>"
-        +"어떻게 보이는지 궁금하면 아래 예시 버튼을 눌러 보세요.</div>";
-      return;
-    }
-    if(list.length===0){
-      $("bizList").innerHTML='<div class="empty"><div class="big">이 상태의 업체가 없어요</div>다른 상태를 눌러 보세요.</div>';
-      return;
-    }
-
-    $("bizList").innerHTML=list.map(function(x){
-      var b=x.b,s=x.s;
-      var weak=s.weaknesses.slice(0,4).map(function(w){return "<li>"+esc(w)+"</li>";}).join("");
-      var products=s.products.map(function(p){
-        return "<div><b>"+esc(p.name)+"</b> — "+esc(p.why)+"</div>";
-      }).join("");
-      var breakdown=s.parts.map(function(p){
-        var pct=p.max?Math.round(p.pts/p.max*100):0;
-        return '<div class="bd-row"><span>'+esc(p.label)+'</span><span class="bar"><i style="width:'+pct+'%"></i></span>'
-             +'<span class="pts">'+p.pts+" / "+p.max+"</span></div>";
-      }).join("");
-      var statusOpts=STATUSES.map(function(st){
-        return '<option value="'+st+'"'+(b.status===st?" selected":"")+">"+st+"</option>";
-      }).join("");
-      return '<article class="biz">'
-        +'<div class="biz-top">'
-        +  '<div class="score-ring"><div class="num" style="color:'+scoreColor(s.total)+'">'+s.total+'</div>'
-        +  '<span class="grade">'+esc(s.grade)+"</span></div>"
-        +  '<div class="biz-main"><h3>'+esc(b.name)+"</h3>"
-        +  '<div class="biz-meta">'+esc([b.region,b.industry].filter(Boolean).join(" · "))
-        +    (b.phone?" · "+esc(b.phone):"")+"</div>"
-        +  '<div class="tags"><span class="tag opp">영업 기회 '+s.opportunity+"점</span>"
-        +    '<span class="tag">'+esc(s.competitionLevel)+"</span>"
-        +    '<span class="tag status">'+esc(b.status)+"</span>"
-        +    (b.example?'<span class="tag">예시</span>':"")+"</div>"
-        +  '<div class="bar"><i style="width:'+s.total+'%"></i></div>'
-        +  "</div></div>"
-        +'<ul class="weak">'+weak+"</ul>"
-        +'<div class="proposal"><b>추천 제안</b>'+products+"</div>"
-        +(b.memo?'<p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">메모: '+esc(b.memo)+"</p>":"")
-        +'<details class="breakdown"><summary>점수 세부 보기</summary>'+breakdown+"</details>"
-        +'<div class="biz-actions">'
-        +  '<select data-status="'+b.id+'" aria-label="영업 상태">'+statusOpts+"</select>"
-        +  '<button type="button" class="btn btn-gold btn-sm" data-script-btn="'+b.id+'">영업 멘트 만들기</button>'
-        +  '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+naverMapUrl(b.region,b.name)+'">지도에서 보기</a>'
-        +  '<button type="button" class="btn btn-ghost btn-sm" data-edit="'+b.id+'">수정</button>'
-        +  '<button type="button" class="btn btn-ghost btn-sm" data-del="'+b.id+'">삭제</button>'
-        +"</div></article>";
-    }).join("");
-
-    Array.prototype.forEach.call($("bizList").querySelectorAll("[data-status]"),function(sel){
-      sel.addEventListener("change",function(){
-        var id=sel.getAttribute("data-status");
-        businesses.forEach(function(b){ if(b.id===id) b.status=sel.value; });
-        save(); render(); toast("상태를 '"+sel.value+"'(으)로 바꿨어요.");
-      });
-    });
-    Array.prototype.forEach.call($("bizList").querySelectorAll("[data-edit]"),function(btn){
-      btn.addEventListener("click",function(){
-        var b=businesses.filter(function(x){return x.id===btn.getAttribute("data-edit");})[0];
-        if(!b) return;
-        editingId=b.id; fillForm(b);
-        $("formTitle").textContent="업체 정보 수정";
-        $("btnSave").textContent="수정 저장";
-        $("btnCancelEdit").style.display="";
-        $("formCard").scrollIntoView({behavior:"smooth"});
-      });
-    });
-    Array.prototype.forEach.call($("bizList").querySelectorAll("[data-del]"),function(btn){
-      btn.addEventListener("click",function(){
-        var b=businesses.filter(function(x){return x.id===btn.getAttribute("data-del");})[0];
-        if(!b) return;
-        if(!confirm(b.name+" 업체를 후보에서 지울까요?")) return;
-        businesses=businesses.filter(function(x){return x.id!==b.id;});
-        if(scriptBizId===b.id) hideScript();
-        save(); render(); toast("삭제했어요.");
-      });
-    });
-    Array.prototype.forEach.call($("bizList").querySelectorAll("[data-script-btn]"),function(btn){
-      btn.addEventListener("click",function(){ showScript(btn.getAttribute("data-script-btn")); });
-    });
-  }
-
-  /* 영업 멘트 */
-  function currentScriptText(){
-    var b=businesses.filter(function(x){return x.id===scriptBizId;})[0];
-    if(!b) return "";
-    return buildScripts(b, scoreBusiness(b))[scriptKind];
-  }
-  function showScript(id){
-    var b=businesses.filter(function(x){return x.id===id;})[0];
-    if(!b) return;
-    scriptBizId=id;
-    $("scriptTitle").textContent=b.name+" 영업 멘트";
-    $("scriptBox").textContent=currentScriptText();
-    $("scriptCard").style.display="";
-    $("scriptCard").scrollIntoView({behavior:"smooth"});
-  }
-  function hideScript(){ scriptBizId=null; $("scriptCard").style.display="none"; }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-script]"),function(btn){
-    btn.addEventListener("click",function(){
-      scriptKind=btn.getAttribute("data-script");
-      Array.prototype.forEach.call(document.querySelectorAll("[data-script]"),function(x){
-        x.classList.toggle("on",x===btn);
-      });
-      $("scriptBox").textContent=currentScriptText();
-    });
-  });
-  $("btnCopyScript").addEventListener("click",function(){
-    var t=currentScriptText();
-    if(t) copyText(t,"영업 멘트를 복사했어요.");
-  });
-  $("btnCloseScript").addEventListener("click",hideScript);
-
-  render();
 }
+function buildRequest(region, category, radius, brand){
+  const parts = [];
+  if(brand) parts.push("중심 업체: "+brand);
+  if(region) parts.push("지역: "+region);
+  if(category) parts.push("업종: "+category);
+  if(radius) parts.push("반경: "+radius);
+  if(!parts.length) return "";
+  return "말랑아, 플레이스 영업 앱 데이터 새로 수집해줘.\n"+parts.join("\n")+
+    "\n네이버 지도에서 업체명, 주소, 리뷰 수, 평점을 실제로 긁어서 앱 내장 데이터를 교체해줘.";
+}
+/* ===== 로직 끝 ===== */
+
+/* ===== 상태 저장 ===== */
+let store = {};
+try{ store = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); }catch(e){ store = {}; }
+function saveStore(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
+function bizState(name){ return store[name] || {status:"후보", memo:""}; }
+
+const items = DATASET.items;
+const stats = datasetStats(items);
+let selectedName = null;
+let customBiz = null; /* 목록에 없는 업체 직접 입력 비교용 */
+
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2400);
+}
+async function copyText(text, okMsg){
+  try{ await navigator.clipboard.writeText(text); toast(okMsg || "복사했어요."); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(okMsg || "복사했어요."); }
+    catch(e2){ toast("복사에 실패했어요. 길게 눌러 복사해주세요."); }
+    ta.remove();
+  }
+}
+
+function renderStats(){
+  const high = items.filter(i=>opportunityScore(i,stats)>=60).length;
+  $("stats").innerHTML =
+    '<div class="stat"><div class="num">'+stats.count+'곳</div><div class="lab">수집 업체</div></div>'+
+    '<div class="stat"><div class="num">'+fmt(stats.reviewAvg)+'</div><div class="lab">평균 리뷰 수</div></div>'+
+    '<div class="stat"><div class="num">'+fmt(stats.reviewMedian)+'</div><div class="lab">중앙값 리뷰 수</div></div>'+
+    '<div class="stat"><div class="num">'+high+'곳</div><div class="lab">영업 기회 높음(60점+)</div></div>';
+}
+
+function sortedItems(){
+  const q = $("search").value.trim();
+  const sort = $("sort").value;
+  const sf = $("statusFilter").value;
+  let list = items.filter(i =>
+    (!q || i.name.includes(q)) &&
+    (!sf || bizState(i.name).status === sf)
+  );
+  const by = {
+    opp: (a,b)=>opportunityScore(b,stats)-opportunityScore(a,stats),
+    reviewsAsc: (a,b)=>a.reviews-b.reviews,
+    reviewsDesc: (a,b)=>b.reviews-a.reviews,
+    ratingAsc: (a,b)=>(a.rating==null?99:a.rating)-(b.rating==null?99:b.rating),
+    ratingDesc: (a,b)=>(b.rating==null?-1:b.rating)-(a.rating==null?-1:a.rating),
+    name: (a,b)=>a.name.localeCompare(b.name,"ko")
+  };
+  return list.sort(by[sort] || by.opp);
+}
+
+function renderList(){
+  const list = sortedItems();
+  if(!list.length){
+    $("bizList").innerHTML = '<div class="empty">조건에 맞는 업체가 없어요. 검색어나 파이프라인 필터를 바꿔보세요.</div>';
+    return;
+  }
+  $("bizList").innerHTML = list.map((i,idx)=>{
+    const score = opportunityScore(i,stats);
+    const cls = score>=60 ? "high" : score>=35 ? "mid" : "low";
+    const st = bizState(i.name).status;
+    return '<button type="button" class="biz'+(i.name===selectedName?" selected":"")+'" data-name="'+esc(i.name)+'">'+
+      '<span class="rank">'+(idx+1)+'</span>'+
+      '<span><span class="name">'+esc(i.name)+'</span>'+(st!=="후보"?'<span class="tag">'+esc(st)+'</span>':"")+
+      '<div class="meta">'+esc(i.address)+' · 리뷰 <b>'+fmt(i.reviews)+'개</b> · 평점 <b>'+(i.rating!=null?i.rating.toFixed(2):"미확인")+'</b></div></span>'+
+      '<span class="opp '+cls+'"><div class="score">'+score+'</div><div class="lab">영업 기회</div></span>'+
+      '</button>';
+  }).join("");
+  document.querySelectorAll(".biz").forEach(el=>{
+    el.addEventListener("click", ()=>{ selectBiz(el.dataset.name, true); });
+  });
+}
+
+function barRow(label, value, max, cls, display){
+  const pct = max>0 ? Math.max(1.5, Math.min(100, value/max*100)) : 0;
+  return '<div class="bar-row"><span class="blab">'+label+'</span>'+
+    '<span class="bar-track"><span class="bar-fill '+cls+'" style="width:'+pct+'%"></span></span>'+
+    '<span class="bval">'+display+'</span></div>';
+}
+
+function renderDetail(biz, isCustom){
+  const score = opportunityScore(biz, stats);
+  const rank = isCustom ? null : reviewRank(biz, items);
+  const maxBar = Math.max(biz.reviews, stats.reviewAvg, stats.reviewMax);
+  const st = bizState(biz.name);
+  let html = "";
+  html += '<div class="detail-head"><div><h3>'+esc(biz.name)+'</h3>'+
+    '<div class="addr">'+esc(biz.address||"강릉시")+(isCustom?" · 직접 입력한 업체 (내장 데이터셋과 비교 중)":" · 내장 데이터셋 업체")+'</div></div>'+
+    '<div class="score-box"><div class="num">'+score+'</div><div class="lab">영업 기회 점수 / 100</div></div></div>';
+
+  html += '<h4 class="sec">경쟁 업체와 리뷰 수 비교</h4><div class="chart">'+
+    barRow(esc(biz.name), biz.reviews, maxBar, "me", fmt(biz.reviews)+"개")+
+    barRow("경쟁 평균", stats.reviewAvg, maxBar, "avg", fmt(stats.reviewAvg)+"개")+
+    barRow("경쟁 중앙값", stats.reviewMedian, maxBar, "avg", fmt(stats.reviewMedian)+"개")+
+    barRow("경쟁 1위", stats.reviewMax, maxBar, "top", fmt(stats.reviewMax)+"개")+
+    '</div>';
+
+  html += '<div class="kv">'+
+    '<div class="cell"><div class="v">'+fmt(biz.reviews)+'개</div><div class="k">리뷰 수</div></div>'+
+    '<div class="cell"><div class="v">'+(biz.rating!=null?biz.rating.toFixed(2):"미확인")+'</div><div class="k">평점'+(stats.ratingAvg!=null?" (경쟁 평균 "+stats.ratingAvg.toFixed(2)+")":"")+'</div></div>'+
+    '<div class="cell"><div class="v">'+(rank?rank+"위 / "+items.length+"곳":"-")+'</div><div class="k">리뷰 수 순위</div></div>'+
+    '</div>';
+
+  html += '<h4 class="sec">약점 · 근거</h4><ul class="tight">'+
+    weaknesses(biz, stats, items).map(w=>"<li>"+esc(w)+"</li>").join("")+'</ul>';
+
+  html += '<h4 class="sec">제안 상품</h4>'+
+    offers(biz, stats).map(o=>'<div class="offer"><div class="t">'+esc(o.title)+'<span class="pri">'+esc(o.pri)+'</span></div><p>'+esc(o.desc)+'</p></div>').join("");
+
+  html += '<h4 class="sec">영업 멘트</h4>'+
+    scripts(biz, stats).map((s,i)=>'<div class="script"><div class="st">'+esc(s.type)+'</div><p>'+esc(s.text)+'</p>'+
+      '<div class="btn-row"><button type="button" class="btn btn-ghost btn-sm" data-copy="'+i+'">멘트 복사</button></div></div>').join("");
+
+  html += '<h4 class="sec">파이프라인</h4><div class="pipe" id="pipeRow">'+
+    STATUSES.map(s=>'<button type="button" data-status="'+s+'" class="'+(st.status===s?"on":"")+'">'+s+'</button>').join("")+'</div>'+
+    '<div style="margin-top:14px"><label for="memo">메모 <span class="hint">(이 기기에만 저장)</span></label>'+
+    '<textarea id="memo" placeholder="예: 사장님 화요일 오전 방문 약속">'+esc(st.memo||"")+'</textarea></div>'+
+    '<div class="btn-row"><button type="button" class="btn btn-dark btn-sm" id="btnMemo">메모 저장</button></div>';
+
+  $("detail").innerHTML = html;
+  $("detailCard").hidden = false;
+
+  const sc = scripts(biz, stats);
+  document.querySelectorAll("[data-copy]").forEach(btn=>{
+    btn.addEventListener("click", ()=>copyText(sc[Number(btn.dataset.copy)].text, "영업 멘트를 복사했어요."));
+  });
+  document.querySelectorAll("#pipeRow button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      store[biz.name] = {status: btn.dataset.status, memo: ($("memo") ? $("memo").value : st.memo || "")};
+      saveStore(); renderList(); renderDetail(biz, isCustom);
+      toast(biz.name+" 상태를 ‘"+btn.dataset.status+"’(으)로 저장했어요.");
+    });
+  });
+  $("btnMemo").addEventListener("click", ()=>{
+    store[biz.name] = {status: bizState(biz.name).status, memo: $("memo").value};
+    saveStore(); toast("메모를 저장했어요.");
+  });
+}
+
+function selectBiz(name, scroll){
+  const biz = items.find(i=>i.name===name);
+  if(!biz) return;
+  selectedName = name; customBiz = null;
+  renderList(); renderDetail(biz, false);
+  if(scroll) $("detailCard").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function findBiz(){
+  const name = $("qName").value.trim();
+  const addr = $("qAddr").value.trim();
+  const msg = $("findMsg");
+  if(!name){ msg.textContent = "브랜드명을 먼저 입력해주세요."; $("qName").focus(); return; }
+  const hit = items.find(i=>i.name===name) || items.find(i=>i.name.includes(name) || name.includes(i.name));
+  if(hit){
+    msg.textContent = "내장 데이터에서 ‘"+hit.name+"’을(를) 찾았어요. 아래 비교를 확인하세요.";
+    selectBiz(hit.name, true);
+    return;
+  }
+  const reviews = Number($("qReviews").value);
+  const ratingRaw = $("qRating").value;
+  if(!reviews || reviews < 0){
+    msg.textContent = "‘"+name+"’은(는) 내장 데이터에 없어요. 리뷰 수를 넣으면 경쟁 평균과 바로 비교해드려요. 실제 데이터 수집이 필요하면 맨 아래에서 요청해주세요.";
+    $("qReviews").focus(); return;
+  }
+  let rating = ratingRaw === "" ? null : Number(ratingRaw);
+  if(rating!=null && (isNaN(rating) || rating < 0 || rating > 5)) rating = null;
+  customBiz = {name:name, address: addr || "강릉시", reviews: Math.round(reviews), rating: rating};
+  selectedName = null;
+  msg.textContent = "직접 입력한 값으로 경쟁 데이터셋과 비교했어요. 정확한 수치는 말랑이 수집 데이터로 교체할 수 있어요.";
+  renderList(); renderDetail(customBiz, true);
+  $("detailCard").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+$("btnFind").addEventListener("click", findBiz);
+$("qName").addEventListener("keydown", e=>{ if(e.key==="Enter") findBiz(); });
+$("btnExample").addEventListener("click", ()=>{
+  $("qName").value = "모뉴먼트"; $("qAddr").value = ""; $("qReviews").value = ""; $("qRating").value = "";
+  findBiz();
+});
+["search","sort","statusFilter"].forEach(id=>{
+  $(id).addEventListener("input", renderList);
+  $(id).addEventListener("change", renderList);
+});
+$("btnRequest").addEventListener("click", ()=>{
+  const text = buildRequest($("rRegion").value.trim(), $("rCategory").value.trim(), $("rRadius").value.trim(), $("rBrand").value.trim());
+  if(!text){ toast("지역이나 업종 중 하나는 입력해주세요."); return; }
+  $("requestText").value = text;
+  toast("요청 문구를 만들었어요. 복사해서 말랑이에게 보내주세요.");
+});
+$("btnCopyRequest").addEventListener("click", ()=>{
+  const text = $("requestText").value.trim();
+  if(!text){ toast("먼저 요청 문구를 만들어주세요."); return; }
+  copyText(text, "요청 문구를 복사했어요.");
+});
+
+renderStats();
+renderList();
 </script>
 </body>
 </html>
